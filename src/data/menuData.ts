@@ -2,16 +2,22 @@ import { MenuCategory, MenuItem, PromoCode, SauceOption } from '../types/orderin
 
 export const HERO_IMAGE_URL = '/src/assets/images/hero_burger_feast_1796409004583.jpg';
 export const PHOTO_BURGER_URL = '/src/assets/images/burger_double_stack_1796409004314.jpg';
+export const PHOTO_BACON_BURGER_URL = '/src/assets/images/burger_bacon_clubhouse_1796411323905.jpg';
 export const PHOTO_PLANT_BURGER_URL = '/src/assets/images/food_plant_burger_1796409552199.jpg';
 export const PHOTO_CHICKEN_URL = '/src/assets/images/chicken_crispy_fillet_1796409004459.jpg';
 export const PHOTO_NUGGETS_WRAP_URL = '/src/assets/images/food_nuggets_wrap_1796409552915.jpg';
 export const PHOTO_FRIES_URL = '/src/assets/images/fries_golden_sides_1796409005548.jpg';
+export const PHOTO_MOZZARELLA_URL = '/src/assets/images/sides_mozzarella_dippers_1796411324110.jpg';
 export const PHOTO_SALAD_JUICE_URL = '/src/assets/images/food_salad_juice_1796409555109.jpg';
 export const PHOTO_COLD_DRINKS_URL = '/src/assets/images/food_cold_drinks_1796409552294.jpg';
+export const PHOTO_ICED_LATTE_URL = '/src/assets/images/drink_iced_latte_1796411324600.jpg';
+export const PHOTO_DESSERT_URL = '/src/assets/images/dessert_sundae_shake_1796409006789.jpg';
+export const PHOTO_APPLE_PIE_URL = '/src/assets/images/dessert_apple_pie_1796411325181.jpg';
 export const PHOTO_BREAKFAST_URL = '/src/assets/images/breakfast_muffin_combo_1796409005594.jpg';
 export const PHOTO_PANCAKES_PIE_URL = '/src/assets/images/food_pancakes_pie_1796409553777.jpg';
-export const PHOTO_DESSERT_URL = '/src/assets/images/dessert_sundae_shake_1796409006789.jpg';
+export const PHOTO_FLAT_WHITE_URL = '/src/assets/images/breakfast_flat_white_1796411326008.jpg';
 export const PHOTO_HAPPY_MEAL_URL = '/src/assets/images/food_happy_meal_1796409553933.jpg';
+export const PHOTO_FAMILY_FEAST_URL = '/src/assets/images/deal_family_feast_1796411324611.jpg';
 
 export const MENU_CATEGORIES: MenuCategory[] = [
   'Burgers',
@@ -94,7 +100,7 @@ export const PROMO_CODES: PromoCode[] = [
 ];
 
 export const MENU_ITEMS: MenuItem[] = [
-  // BURGERS
+  // BURGERS (3 unique images)
   {
     id: 'burger-double-signature',
     name: 'Double Signature Stack',
@@ -110,27 +116,14 @@ export const MENU_ITEMS: MenuItem[] = [
     featured: true,
   },
   {
-    id: 'burger-quarter-melt',
-    name: 'Quarter Pound Melt with Cheese',
-    category: 'Burgers',
-    description:
-      'Thick seared beef patty topped with double melted cheddar slices, slivered onions, tangy pickles, ketchup, and mustard.',
-    price: 5.19,
-    calories: 518,
-    imageUrl: PHOTO_BURGER_URL,
-    removableIngredients: ['Pickles', 'Slivered Onions', 'Double Cheddar', 'Ketchup', 'Mustard'],
-    availableSauces: STANDARD_SAUCES,
-    mealUpgradePrice: 2.3,
-  },
-  {
     id: 'burger-smoky-clubhouse',
     name: 'Smoky Bacon & Cheese Clubhouse',
     category: 'Burgers',
     description:
-      'Double beef patties, beechwood smoked bacon, cheddar cheese, crispy onions, and smoky peppercorn sauce.',
+      'Double beef patties, crispy beechwood smoked bacon, melted cheddar, crispy fried onions, and smoky peppercorn sauce in a glazed brioche bun.',
     price: 6.29,
     calories: 645,
-    imageUrl: HERO_IMAGE_URL,
+    imageUrl: PHOTO_BACON_BURGER_URL,
     removableIngredients: ['Smoked Bacon', 'Crispy Onions', 'Cheddar Cheese', 'Peppercorn Sauce', 'Lettuce'],
     availableSauces: STANDARD_SAUCES,
     mealUpgradePrice: 2.3,
@@ -150,15 +143,15 @@ export const MENU_ITEMS: MenuItem[] = [
     dietaryTag: 'Vegan',
   },
 
-  // CHICKEN
+  // CHICKEN (2 unique images)
   {
     id: 'chicken-crispy-fillet',
-    name: 'Crispy Buttermilk Chicken Fillet',
+    name: 'Crispy Buttermilk Chicken Fillet & Tenders',
     category: 'Chicken',
     description:
-      'Whole chicken breast fillet coated in golden crunchy buttermilk batter with iceberg lettuce and cracked black pepper mayo on a glazed brioche bun.',
-    price: 5.29,
-    calories: 488,
+      'Whole chicken breast fillet coated in golden crunchy buttermilk batter with iceberg lettuce and cracked black pepper mayo, paired with two crispy tenders.',
+    price: 5.79,
+    calories: 540,
     imageUrl: PHOTO_CHICKEN_URL,
     removableIngredients: ['Iceberg Lettuce', 'Black Pepper Mayo'],
     availableSauces: STANDARD_SAUCES,
@@ -166,52 +159,26 @@ export const MENU_ITEMS: MenuItem[] = [
     featured: true,
   },
   {
-    id: 'chicken-spicy-peri',
-    name: 'Spicy Peri Crunch Burger',
+    id: 'chicken-nuggets-wrap',
+    name: '9 Chicken Nuggets & Crispy Salad Wrap',
     category: 'Chicken',
     description:
-      'Crispy spiced chicken fillet layered with fiery peri-peri glaze, cooling mayo, crisp lettuce, and sliced jalapeños.',
-    price: 5.49,
-    calories: 505,
-    imageUrl: PHOTO_CHICKEN_URL,
-    removableIngredients: ['Jalapeños', 'Peri Glaze', 'Cooling Mayo', 'Lettuce'],
-    availableSauces: STANDARD_SAUCES,
-    mealUpgradePrice: 2.3,
-    dietaryTag: 'Spicy',
-  },
-  {
-    id: 'chicken-9-dippers',
-    name: '9 Golden Chicken Nuggets',
-    category: 'Chicken',
-    description:
-      'Nine tender 100% chicken breast nuggets fried to a crisp golden crunch, served with your choice of dipping sauces.',
-    price: 4.99,
-    calories: 388,
+      'Nine tender 100% chicken breast nuggets with smoky BBQ dip alongside a toasted crispy chicken salad tortilla wrap.',
+    price: 6.49,
+    calories: 620,
     imageUrl: PHOTO_NUGGETS_WRAP_URL,
-    availableSauces: STANDARD_SAUCES,
-    mealUpgradePrice: 2.3,
-  },
-  {
-    id: 'chicken-sweet-chilli-wrap',
-    name: 'Sweet Chilli Crispy Chicken Wrap',
-    category: 'Chicken',
-    description:
-      'Crispy chicken strips tucked into a toasted soft flour tortilla with shredded lettuce, cucumber, tomato, and sweet chilli sauce.',
-    price: 3.99,
-    calories: 440,
-    imageUrl: PHOTO_NUGGETS_WRAP_URL,
-    removableIngredients: ['Cucumber', 'Tomato', 'Lettuce', 'Sweet Chilli Sauce', 'Cool Mayo'],
+    removableIngredients: ['Tomato', 'Cucumber', 'Red Onion', 'Lettuce'],
     availableSauces: STANDARD_SAUCES,
     mealUpgradePrice: 2.3,
   },
 
-  // FRIES AND SIDES
+  // FRIES AND SIDES (3 unique images)
   {
     id: 'sides-golden-fries',
     name: 'Golden Shoestring Fries',
     category: 'Fries and Sides',
     description:
-      'Fluffy on the inside, crisp and golden outside, lightly dusted with fine sea salt.',
+      'Fluffy on the inside, crisp and golden outside, lightly dusted with fine sea salt and served with classic tomato ketchup.',
     price: 2.19,
     calories: 337,
     imageUrl: PHOTO_FRIES_URL,
@@ -227,49 +194,37 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: 'sides-mozzarella-dippers',
-    name: 'Mozzarella Melt Dippers (4 pcs)',
+    name: 'Mozzarella Melt Dippers (5 pcs)',
     category: 'Fries and Sides',
     description:
-      'Four sticks of stretched mozzarella cheese coated in crisp herb breadcrumbs, paired with rich tomato dip.',
-    price: 2.79,
-    calories: 329,
-    imageUrl: PHOTO_FRIES_URL,
+      'Five golden sticks of stretched mozzarella cheese coated in crisp herb breadcrumbs, served with rich tomato salsa dip.',
+    price: 2.99,
+    calories: 355,
+    imageUrl: PHOTO_MOZZARELLA_URL,
     availableSauces: STANDARD_SAUCES,
     dietaryTag: 'Vegetarian',
   },
   {
-    id: 'sides-hash-brown',
-    name: 'Crispy Potato Hash Brown',
-    category: 'Fries and Sides',
-    description:
-      'Shredded seasoned potato fried until irresistibly crisp and golden.',
-    price: 1.59,
-    calories: 127,
-    imageUrl: PHOTO_BREAKFAST_URL,
-    availableSauces: STANDARD_SAUCES,
-    dietaryTag: 'Vegan',
-  },
-  {
     id: 'sides-garden-salad',
-    name: 'Crisp Side Garden Salad',
+    name: 'Crisp Garden Salad & Pressed Apple Juice',
     category: 'Fries and Sides',
     description:
-      'Fresh baby spinach, cherry tomatoes, sliced cucumber, and red onion.',
-    price: 1.89,
-    calories: 32,
+      'Fresh baby spinach, cherry tomatoes, sliced cucumber, and red onion paired with a chilled bottle of 100% cold-pressed apple juice.',
+    price: 3.19,
+    calories: 137,
     imageUrl: PHOTO_SALAD_JUICE_URL,
     removableIngredients: ['Cherry Tomatoes', 'Cucumber', 'Red Onion'],
     availableSauces: STANDARD_SAUCES,
     dietaryTag: 'Vegan',
   },
 
-  // DRINKS
+  // DRINKS (2 unique images)
   {
     id: 'drink-classic-cola',
     name: 'Classic Sparkling Cola',
     category: 'Drinks',
     description:
-      'Ice-cold fizzy cola served with crisp filtered ice cubes and a fresh lime wedge.',
+      'Ice-cold fizzy cola served over filtered crystal ice cubes with a fresh lime wedge.',
     price: 1.89,
     calories: 170,
     imageUrl: PHOTO_COLD_DRINKS_URL,
@@ -283,13 +238,13 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: 'drink-iced-latte',
-    name: 'Iced Caramel Latte',
+    name: 'Iced Caramel Espresso Latte',
     category: 'Drinks',
     description:
-      'Freshly pulled espresso poured over chilled milk, ice, whipped cream, and caramel drizzle.',
+      'Freshly pulled espresso poured over chilled milk, ice cubes, whipped cream, and rich golden caramel drizzle.',
     price: 2.99,
     calories: 192,
-    imageUrl: PHOTO_COLD_DRINKS_URL,
+    imageUrl: PHOTO_ICED_LATTE_URL,
     sizeOptions: [
       { id: 'regular', label: 'Regular', priceDelta: 0 },
       { id: 'large', label: 'Large', priceDelta: 0.5 },
@@ -297,94 +252,52 @@ export const MENU_ITEMS: MenuItem[] = [
     removableIngredients: ['Caramel Drizzle', 'Whipped Cream', 'Ice Cubes'],
     dietaryTag: 'Vegetarian',
   },
-  {
-    id: 'drink-choc-shake',
-    name: 'Thick Chocolate Milkshake',
-    category: 'Drinks',
-    description:
-      'Velvety dairy shake blended with rich cocoa and topped with whipped cream.',
-    price: 3.19,
-    calories: 380,
-    imageUrl: PHOTO_DESSERT_URL,
-    sizeOptions: [
-      { id: 'medium', label: 'Medium', priceDelta: 0 },
-      { id: 'large', label: 'Large', priceDelta: 0.5 },
-    ],
-    removableIngredients: ['Whipped Cream'],
-    dietaryTag: 'Vegetarian',
-  },
-  {
-    id: 'drink-apple-juice',
-    name: 'Pressed Fresh Apple Juice',
-    category: 'Drinks',
-    description:
-      'Chilled 100% pure pressed apple juice with no added sugar, crisp and refreshing.',
-    price: 1.69,
-    calories: 105,
-    imageUrl: PHOTO_SALAD_JUICE_URL,
-    dietaryTag: 'Vegan',
-  },
 
-  // DESSERTS
+  // DESSERTS (2 unique images)
   {
     id: 'dessert-caramel-sundae',
-    name: 'Salted Caramel Crunch Sundae',
+    name: 'Salted Caramel Sundae & Chocolate Shake',
     category: 'Desserts',
     description:
-      'Creamy vanilla soft-serve swirled with glossy salted caramel sauce and crushed chocolate biscuit crumble.',
-    price: 2.29,
-    calories: 318,
+      'Creamy vanilla soft-serve sundae with salted caramel sauce and biscuit crumble alongside a thick whipped-cream chocolate milkshake.',
+    price: 4.29,
+    calories: 590,
     imageUrl: PHOTO_DESSERT_URL,
     removableIngredients: ['Salted Caramel Sauce', 'Biscuit Crumble', 'Whipped Cream'],
     dietaryTag: 'Vegetarian',
-    featured: true,
   },
   {
     id: 'dessert-apple-pie',
     name: 'Warm Cinnamon Apple Pie',
     category: 'Desserts',
     description:
-      'Crisp golden pastry pocket filled with spiced diced apples and warm cinnamon glaze.',
-    price: 1.69,
+      'Crisp golden flaky baked pastry filled with warm spiced diced apples and dusted with cinnamon sugar.',
+    price: 1.79,
     calories: 243,
-    imageUrl: PHOTO_PANCAKES_PIE_URL,
+    imageUrl: PHOTO_APPLE_PIE_URL,
     dietaryTag: 'Vegan',
   },
-  {
-    id: 'dessert-chocolate-swirl',
-    name: 'Rich Chocolate Cream Shake & Swirl',
-    category: 'Desserts',
-    description:
-      'Thick chocolate soft-serve treat topped with whipped cream and rich cocoa crumble.',
-    price: 2.49,
-    calories: 295,
-    imageUrl: PHOTO_DESSERT_URL,
-    removableIngredients: ['Whipped Cream', 'Cocoa Crumble'],
-    dietaryTag: 'Vegetarian',
-  },
 
-  // BREAKFAST
+  // BREAKFAST (3 unique images)
   {
     id: 'breakfast-sausage-muffin',
-    name: 'Sausage & Egg Muffin',
+    name: 'Sausage & Egg Muffin Combo',
     category: 'Breakfast',
     description:
-      'Seasoned pork sausage patty, freshly folded free-range egg, and melted cheddar inside a toasted English muffin.',
-    price: 3.49,
-    calories: 430,
+      'Seasoned pork sausage patty, folded free-range egg, and melted cheddar in a toasted English muffin with a hash brown and flat white.',
+    price: 4.69,
+    calories: 659,
     imageUrl: PHOTO_BREAKFAST_URL,
     removableIngredients: ['Cheddar Cheese', 'Folded Egg', 'Butter'],
     availableSauces: STANDARD_SAUCES,
-    mealUpgradePrice: 1.6,
-    featured: true,
   },
   {
     id: 'breakfast-pancakes-syrup',
     name: 'Fluffy Pancakes & Maple Syrup',
     category: 'Breakfast',
     description:
-      'Three warm golden buttermilk pancakes served with whipped butter and sweet maple-flavoured syrup.',
-    price: 3.29,
+      'Three warm golden buttermilk pancakes served with melting butter and sweet maple-flavoured syrup.',
+    price: 3.49,
     calories: 477,
     imageUrl: PHOTO_PANCAKES_PIE_URL,
     removableIngredients: ['Whipped Butter', 'Maple Syrup'],
@@ -392,13 +305,13 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: 'breakfast-flat-white',
-    name: 'Barista Flat White Coffee',
+    name: 'Barista Flat White & Crispy Hash Brown',
     category: 'Breakfast',
     description:
-      'Double shot of Rainforest Alliance arabica espresso topped with steamed velvety microfoam.',
-    price: 2.39,
-    calories: 102,
-    imageUrl: PHOTO_BREAKFAST_URL,
+      'Double shot of Rainforest Alliance arabica espresso topped with velvety microfoam paired with a crisp golden hash brown.',
+    price: 3.29,
+    calories: 229,
+    imageUrl: PHOTO_FLAT_WHITE_URL,
     sizeOptions: [
       { id: 'regular', label: 'Regular', priceDelta: 0 },
       { id: 'large', label: 'Large', priceDelta: 0.4 },
@@ -406,90 +319,30 @@ export const MENU_ITEMS: MenuItem[] = [
     dietaryTag: 'Vegetarian',
   },
 
-  // HAPPY MEALS
-  {
-    id: 'happy-meal-dippers',
-    name: 'Kids 4-Piece Nugget Happy Meal',
-    category: 'Happy Meals',
-    description:
-      'Four crispy chicken breast nuggets, small golden fries, pressed apple juice, and a kids activity pack.',
-    price: 3.99,
-    calories: 365,
-    imageUrl: PHOTO_HAPPY_MEAL_URL,
-    availableSauces: STANDARD_SAUCES,
-  },
+  // HAPPY MEALS (1 unique image)
   {
     id: 'happy-meal-cheeseburger',
     name: 'Kids Cheeseburger Happy Meal',
     category: 'Happy Meals',
     description:
-      'Classic beef cheeseburger with mild cheddar, small golden fries, chilled apple juice, and a kids box.',
+      'Classic beef cheeseburger with mild cheddar, small golden fries, chilled pressed apple juice, and a cheerful kids activity box.',
     price: 3.99,
     calories: 412,
     imageUrl: PHOTO_HAPPY_MEAL_URL,
     removableIngredients: ['Pickles', 'Onions', 'Cheddar Cheese', 'Ketchup', 'Mustard'],
     availableSauces: STANDARD_SAUCES,
   },
-  {
-    id: 'happy-meal-wrap',
-    name: 'Kids Crispy Chicken Wrap Meal',
-    category: 'Happy Meals',
-    description:
-      'Mini toasted tortilla with crispy chicken strip and lettuce, paired with small fries and apple juice.',
-    price: 3.99,
-    calories: 345,
-    imageUrl: PHOTO_HAPPY_MEAL_URL,
-    removableIngredients: ['Lettuce', 'Mayo'],
-    availableSauces: STANDARD_SAUCES,
-  },
 
-  // MEAL DEALS
-  {
-    id: 'deal-double-signature-meal',
-    name: 'Double Signature Large Meal',
-    category: 'Meal Deals',
-    description:
-      'Double Signature Stack burger paired with Large Golden Fries and a Large Sparkling Cola — saves £1.99 compared to buying individually.',
-    price: 7.99,
-    calories: 1067,
-    imageUrl: HERO_IMAGE_URL,
-    removableIngredients: ['Pickles', 'Red Onion', 'Iceberg Lettuce', 'Cheddar Cheese'],
-    availableSauces: STANDARD_SAUCES,
-    featured: true,
-  },
-  {
-    id: 'deal-crispy-chicken-feast',
-    name: 'Crispy Chicken & Tenders Feast Box',
-    category: 'Meal Deals',
-    description:
-      'Crispy Buttermilk Chicken Fillet burger, 2 extra crispy tenders, Large Golden Fries, 2 dips, and a Large Drink.',
-    price: 8.49,
-    calories: 1120,
-    imageUrl: PHOTO_CHICKEN_URL,
-    removableIngredients: ['Iceberg Lettuce', 'Black Pepper Mayo'],
-    availableSauces: STANDARD_SAUCES,
-  },
+  // MEAL DEALS (1 unique image)
   {
     id: 'deal-family-share-bundle',
     name: 'Family Share Bundle (4 Meals)',
     category: 'Meal Deals',
     description:
-      '2 Double Signature Stacks, 2 Crispy Chicken Fillets, 4 Medium Golden Fries, 9 Chicken Nuggets to share, and 4 Medium Drinks.',
+      '2 Double Cheeseburgers, 2 Crispy Chicken Burgers, 4 cartons of Golden Fries, Chicken Nuggets to share, dipping sauces, and 4 Cold Drinks.',
     price: 21.99,
     calories: 3680,
-    imageUrl: HERO_IMAGE_URL,
-    availableSauces: STANDARD_SAUCES,
-  },
-  {
-    id: 'deal-breakfast-combo',
-    name: 'Morning Muffin, Hash Brown & Coffee',
-    category: 'Meal Deals',
-    description:
-      'Sausage & Egg Muffin, Crispy Hash Brown, and a Barista Flat White Coffee — ready hot from 06:00 to 11:00.',
-    price: 4.69,
-    calories: 659,
-    imageUrl: PHOTO_BREAKFAST_URL,
-    removableIngredients: ['Cheddar Cheese', 'Folded Egg'],
+    imageUrl: PHOTO_FAMILY_FEAST_URL,
     availableSauces: STANDARD_SAUCES,
   },
 ];

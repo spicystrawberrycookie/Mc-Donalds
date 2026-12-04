@@ -16,7 +16,9 @@ export const DealsPage: React.FC<DealsPageProps> = ({
   onBrowseMenu,
 }) => {
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
-  const mealDeals = MENU_ITEMS.filter((item) => item.category === 'Meal Deals');
+  const mealDeals = MENU_ITEMS.filter(
+    (item) => item.category === 'Meal Deals' || item.featured
+  );
 
   const handleCopy = (code: string) => {
     navigator.clipboard?.writeText(code).catch(() => {});

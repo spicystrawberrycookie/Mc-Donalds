@@ -451,19 +451,19 @@ export default function App() {
                         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 w-full text-white">
                           <div>
                             <span className="text-xs font-bold uppercase tracking-wider text-[#FFC72C] block mb-1">
-                              Featured Meal Deal
+                              Featured Signature Stack
                             </span>
                             <p className="font-display text-xl sm:text-2xl font-extrabold">
-                              Double Signature Large Meal — £7.99
+                              Double Signature Stack — £5.49
                             </p>
                           </div>
                           <button
                             type="button"
                             onClick={() => {
-                              const deal = MENU_ITEMS.find(
-                                (m) => m.id === 'deal-double-signature-meal'
+                              const sig = MENU_ITEMS.find(
+                                (m) => m.id === 'burger-double-signature'
                               );
-                              if (deal) setCustomisingItem(deal);
+                              if (sig) setCustomisingItem(sig);
                             }}
                             className="px-4 py-2.5 rounded-lg bg-[#FFC72C] text-[#111111] hover:bg-[#F2B705] text-xs font-bold transition-colors self-start sm:self-auto shrink-0"
                           >
