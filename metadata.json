@@ -1,0 +1,6 @@
+{
+  "name": "Mc Donalds",
+  "description": "Independent fast-food online ordering demonstration featuring burgers, crispy chicken, breakfast, sides, customisable meals, basket, checkout, and live order tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
