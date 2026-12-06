@@ -1,23 +1,23 @@
 import { MenuCategory, MenuItem, PromoCode, SauceOption } from '../types/ordering';
 
-export const HERO_IMAGE_URL = '/src/assets/images/hero_burger_feast_1796409004583.jpg';
+export const HERO_IMAGE_URL = '/src/assets/images/hero_real_meal_1796573574578.jpg';
 export const PHOTO_BURGER_URL = '/src/assets/images/burger_double_stack_1796409004314.jpg';
-export const PHOTO_BACON_BURGER_URL = '/src/assets/images/burger_bacon_clubhouse_1796411323905.jpg';
+export const PHOTO_BACON_BURGER_URL = '/src/assets/images/bacon_burger_real_1796573575085.jpg';
 export const PHOTO_PLANT_BURGER_URL = '/src/assets/images/food_plant_burger_1796409552199.jpg';
 export const PHOTO_CHICKEN_URL = '/src/assets/images/chicken_crispy_fillet_1796409004459.jpg';
 export const PHOTO_NUGGETS_WRAP_URL = '/src/assets/images/food_nuggets_wrap_1796409552915.jpg';
 export const PHOTO_FRIES_URL = '/src/assets/images/fries_golden_sides_1796409005548.jpg';
 export const PHOTO_MOZZARELLA_URL = '/src/assets/images/sides_mozzarella_dippers_1796411324110.jpg';
-export const PHOTO_SALAD_JUICE_URL = '/src/assets/images/food_salad_juice_1796409555109.jpg';
-export const PHOTO_COLD_DRINKS_URL = '/src/assets/images/food_cold_drinks_1796409552294.jpg';
+export const PHOTO_SALAD_JUICE_URL = '/src/assets/images/salad_real_bowl_1796573575917.jpg';
+export const PHOTO_COLD_DRINKS_URL = '/src/assets/images/cola_real_glass_1796573575899.jpg';
 export const PHOTO_ICED_LATTE_URL = '/src/assets/images/drink_iced_latte_1796411324600.jpg';
 export const PHOTO_DESSERT_URL = '/src/assets/images/dessert_sundae_shake_1796409006789.jpg';
 export const PHOTO_APPLE_PIE_URL = '/src/assets/images/dessert_apple_pie_1796411325181.jpg';
 export const PHOTO_BREAKFAST_URL = '/src/assets/images/breakfast_muffin_combo_1796409005594.jpg';
 export const PHOTO_PANCAKES_PIE_URL = '/src/assets/images/food_pancakes_pie_1796409553777.jpg';
 export const PHOTO_FLAT_WHITE_URL = '/src/assets/images/breakfast_flat_white_1796411326008.jpg';
-export const PHOTO_HAPPY_MEAL_URL = '/src/assets/images/food_happy_meal_1796409553933.jpg';
-export const PHOTO_FAMILY_FEAST_URL = '/src/assets/images/deal_family_feast_1796411324611.jpg';
+export const PHOTO_HAPPY_MEAL_URL = '/src/assets/images/happy_meal_real_1796573576726.jpg';
+export const PHOTO_FAMILY_FEAST_URL = '/src/assets/images/family_feast_real_1796573577873.jpg';
 
 export const MENU_CATEGORIES: MenuCategory[] = [
   'Burgers',

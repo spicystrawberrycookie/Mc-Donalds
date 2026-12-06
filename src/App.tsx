@@ -4,18 +4,19 @@
  */
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, CheckCircle2, SlidersHorizontal, Tag } from 'lucide-react';
+import { ArrowRight, CheckCircle2, SlidersHorizontal } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { AccountView } from './components/AccountView';
 import { BasketDrawer } from './components/BasketDrawer';
 import { CheckoutView } from './components/CheckoutView';
 import { CustomiseModal } from './components/CustomiseModal';
 import { FoodVisual } from './components/FoodVisual';
+import { HeroSlideshow } from './components/HeroSlideshow';
 import { MenuSection } from './components/MenuSection';
 import { Navbar } from './components/Navbar';
 import { OrderTrackingView } from './components/OrderTrackingView';
 import { AboutPage, ContactPage, DealsPage } from './components/SecondaryPages';
-import { HERO_IMAGE_URL, MENU_ITEMS, PROMO_CODES } from './data/menuData';
+import { MENU_ITEMS, PROMO_CODES } from './data/menuData';
 import {
   ActivePage,
   BasketCustomisation,
@@ -400,87 +401,20 @@ export default function App() {
             >
               {/* Storefront Hero Banner */}
               <section className="bg-white border-b border-[#E5E5E5]">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-                    <div className="lg:col-span-5 flex flex-col justify-center">
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#DA291C] mb-3">
-                        McDonald&apos;s Online Ordering Demo
-                      </p>
-                      <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-[#111111] tracking-tight leading-[1.08] text-balance mb-5">
-                        Flame-Seared Burgers &amp; Golden Fries, Made Your Way.
-                      </h1>
-                      <p className="text-base text-[#525252] leading-relaxed mb-8 max-w-lg">
-                        Customise any burger, upgrade to a meal in one tap, apply promo codes like{' '}
-                        <span className="font-mono-nums font-bold text-[#111111]">
-                          SAVE15
-                        </span>
-                        , and track your simulated order from kitchen to doorstep.
-                      </p>
-
-                      <div className="flex flex-wrap items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={() => scrollToMenu('All')}
-                          className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-[#DA291C] hover:bg-[#B71F14] text-white text-sm font-bold transition-colors"
-                        >
-                          <span>Order Now</span>
-                          <ArrowRight className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => navigateTo('deals')}
-                          className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#FFC72C] hover:bg-[#F2B705] text-[#111111] text-sm font-bold transition-colors"
-                        >
-                          <Tag className="w-4 h-4" />
-                          <span>View Deals</span>
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="lg:col-span-7 relative rounded-2xl overflow-hidden bg-[#F5F5F5] min-h-[280px] sm:min-h-[380px] lg:min-h-[440px]">
-                      <img
-                        src={HERO_IMAGE_URL}
-                        alt="Double stacked sesame cheeseburger with golden fries and sparkling cola"
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover lg:absolute lg:inset-0"
-                      />
-                      <div
-                        className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex items-end p-6 sm:p-8"
-                        aria-hidden="false"
-                      >
-                        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 w-full text-white">
-                          <div>
-                            <span className="text-xs font-bold uppercase tracking-wider text-[#FFC72C] block mb-1">
-                              Featured Signature Stack
-                            </span>
-                            <p className="font-display text-xl sm:text-2xl font-extrabold">
-                              Double Signature Stack — £5.49
-                            </p>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const sig = MENU_ITEMS.find(
-                                (m) => m.id === 'burger-double-signature'
-                              );
-                              if (sig) setCustomisingItem(sig);
-                            }}
-                            className="px-4 py-2.5 rounded-lg bg-[#FFC72C] text-[#111111] hover:bg-[#F2B705] text-xs font-bold transition-colors self-start sm:self-auto shrink-0"
-                          >
-                            Customise Meal
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+                  <HeroSlideshow
+                    onOrderNow={() => scrollToMenu('All')}
+                    onViewDeals={() => navigateTo('deals')}
+                    onCustomiseItem={(item) => setCustomisingItem(item)}
+                  />
 
                   {/* 4-Column Highlights Strip */}
-                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10 pt-8 border-t border-[#E5E5E5]">
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8 pt-6 border-t border-[#E5E5E5]">
                     {[
                       { label: 'Menu Categories', value: '8 Full Sections' },
                       { label: 'Collection Ready', value: '15–20 Mins' },
-                      { label: 'Promo Savings', value: 'Use SAVE15 · 15% Off' },
-                      { label: 'Demonstration Mode', value: 'Sample GBP Menu' },
+                      { label: 'Delivery & Collection', value: 'Order Online' },
+                      { label: 'Freshly Prepared', value: 'Made to Order' },
                     ].map((stat) => (
                       <div key={stat.label}>
                         <p className="text-xs text-[#525252] mb-0.5">{stat.label}</p>
