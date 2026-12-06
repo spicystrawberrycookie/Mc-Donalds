@@ -57,9 +57,6 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
         {/* Section Heading + Search */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div>
-            <p className="text-xs font-bold tracking-wider uppercase text-[#DA291C] mb-1.5">
-              Full Sample Menu · Prices in GBP
-            </p>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#111111] tracking-tight text-balance">
               Explore the Menu
             </h2>

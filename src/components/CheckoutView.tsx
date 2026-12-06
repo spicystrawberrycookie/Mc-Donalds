@@ -23,8 +23,6 @@ interface CheckoutViewProps {
   fulfilment: FulfilmentMethod;
   onChangeFulfilment: (m: FulfilmentMethod) => void;
   subtotal: number;
-  discountCode: string;
-  discountAmount: number;
   deliveryFee: number;
   total: number;
   account: CustomerAccount | null;
@@ -52,8 +50,6 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
   fulfilment,
   onChangeFulfilment,
   subtotal,
-  discountCode,
-  discountAmount,
   deliveryFee,
   total,
   account,
@@ -513,12 +509,6 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
                 <span>Subtotal</span>
                 <span className="font-mono-nums">£{subtotal.toFixed(2)}</span>
               </div>
-              {discountAmount > 0 && (
-                <div className="flex justify-between text-[#DA291C] font-bold">
-                  <span>Promo ({discountCode})</span>
-                  <span className="font-mono-nums">-£{discountAmount.toFixed(2)}</span>
-                </div>
-              )}
               <div className="flex justify-between text-[#525252]">
                 <span>{fulfilment === 'delivery' ? 'Delivery Fee' : 'Collection Fee'}</span>
                 <span className="font-mono-nums">

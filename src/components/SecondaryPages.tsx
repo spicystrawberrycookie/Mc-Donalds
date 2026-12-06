@@ -1,41 +1,29 @@
 import React, { useState } from 'react';
-import { Check, Clock, Copy, Mail, MapPin, Phone, Plus, Send, ShieldAlert, Tag } from 'lucide-react';
-import { DEMO_STORES, MENU_ITEMS, PROMO_CODES } from '../data/menuData';
+import { Clock, Mail, MapPin, Phone, Plus, Send, ShieldAlert } from 'lucide-react';
+import { DEMO_STORES, MENU_ITEMS } from '../data/menuData';
 import { MenuItem } from '../types/ordering';
 import { FoodVisual } from './FoodVisual';
 
 interface DealsPageProps {
-  onApplyPromoAndOpenBasket: (code: string) => void;
   onAddDealItem: (item: MenuItem) => void;
   onBrowseMenu: () => void;
 }
 
 export const DealsPage: React.FC<DealsPageProps> = ({
-  onApplyPromoAndOpenBasket,
   onAddDealItem,
   onBrowseMenu,
 }) => {
-  const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const mealDeals = MENU_ITEMS.filter(
     (item) => item.category === 'Meal Deals' || item.featured
   );
-
-  const handleCopy = (code: string) => {
-    navigator.clipboard?.writeText(code).catch(() => {});
-    setCopiedCode(code);
-    window.setTimeout(() => setCopiedCode(null), 1500);
-  };
 
   return (
     <section className="py-12 sm:py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#DA291C] mb-1.5">
-              Deals &amp; Promo Codes
-            </p>
             <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#111111]">
-              Featured Value Bundles &amp; Discounts
+              Featured Value Bundles &amp; Meal Deals
             </h1>
           </div>
           <button
@@ -45,62 +33,6 @@ export const DealsPage: React.FC<DealsPageProps> = ({
           >
             View Full Menu
           </button>
-        </div>
-
-        {/* Promo Code Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {PROMO_CODES.map((promo) => (
-            <div
-              key={promo.code}
-              className="p-6 rounded-xl bg-[#F5F5F5] border border-[#E5E5E5] border-t-4 border-t-[#FFC72C] flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#DA291C]">
-                    <Tag className="w-3.5 h-3.5" />
-                    <span>Promo Code</span>
-                  </span>
-                  <span className="font-mono-nums text-xs text-[#525252]">
-                    Min spend £{promo.minSpend.toFixed(2)}
-                  </span>
-                </div>
-                <h2 className="font-display text-xl font-extrabold text-[#111111] mb-1.5">
-                  {promo.title}
-                </h2>
-                <p className="text-sm text-[#525252] leading-relaxed mb-5">
-                  {promo.description}
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-[#E5E5E5] flex items-center justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleCopy(promo.code)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-[#E5E5E5] font-mono-nums text-xs font-bold text-[#111111] hover:border-[#111111] transition-colors"
-                >
-                  {copiedCode === promo.code ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-[#DA291C]" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5 text-[#525252]" />
-                      <span>{promo.code}</span>
-                    </>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => onApplyPromoAndOpenBasket(promo.code)}
-                  className="px-4 py-2 rounded-lg bg-[#DA291C] hover:bg-[#B71F14] text-white text-xs font-bold transition-colors"
-                >
-                  Apply to Basket
-                </button>
-              </div>
-            </div>
-          ))}
         </div>
 
         {/* Meal Deal Bundles */}
@@ -154,17 +86,9 @@ export const AboutPage: React.FC<{ onOrderNow: () => void }> = ({ onOrderNow }) 
   return (
     <section className="py-12 sm:py-16 bg-white">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="space-y-4">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#DA291C]">
-            About This Demonstration
-          </p>
-          <h1 className="font-display text-3xl sm:text-5xl font-extrabold text-[#111111] text-balance">
-            McDonald&apos;s Online Ordering Demo
-          </h1>
-          <p className="text-base text-[#525252] leading-relaxed max-w-3xl">
-            This McDonald&apos;s-themed online food ordering showcase demonstrates customisable meal ordering, GBP pricing, promotional codes, delivery and collection checkout workflows, and live 4-stage order tracking.
-          </p>
-        </div>
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#111111]">
+          About Us
+        </h1>
 
         <div className="p-6 rounded-xl bg-[#FFC72C]/25 border border-[#FFC72C] flex items-start gap-4">
           <ShieldAlert className="w-6 h-6 text-[#111111] shrink-0 mt-0.5" />
@@ -186,7 +110,7 @@ export const AboutPage: React.FC<{ onOrderNow: () => void }> = ({ onOrderNow }) 
             },
             {
               title: '02. Transparent GBP Pricing',
-              body: 'All item prices, meal upgrades, premium dips, discount codes, and delivery fees calculate automatically in Pounds Sterling (£).',
+              body: 'All item prices, meal upgrades, premium dips, and delivery fees calculate automatically in Pounds Sterling (£).',
             },
             {
               title: '03. Privacy-First Demo Checkout',

@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
-import { ArrowRight, Minus, Plus, ShoppingBag, Tag, Trash2, X } from 'lucide-react';
-import { PROMO_CODES } from '../data/menuData';
+import React from 'react';
+import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { BasketItem, FulfilmentMethod } from '../types/ordering';
 import { FoodVisual } from './FoodVisual';
 
@@ -13,11 +12,7 @@ interface BasketDrawerProps {
   onClearBasket: () => void;
   fulfilment: FulfilmentMethod;
   onChangeFulfilment: (method: FulfilmentMethod) => void;
-  appliedPromoCode: string;
-  onApplyPromoCode: (code: string) => { ok: boolean; message: string };
-  onRemovePromoCode: () => void;
   subtotal: number;
-  discountAmount: number;
   deliveryFee: number;
   total: number;
   onProceedToCheckout: () => void;
@@ -32,35 +27,13 @@ export const BasketDrawer: React.FC<BasketDrawerProps> = ({
   onClearBasket,
   fulfilment,
   onChangeFulfilment,
-  appliedPromoCode,
-  onApplyPromoCode,
-  onRemovePromoCode,
   subtotal,
-  discountAmount,
   deliveryFee,
   total,
   onProceedToCheckout,
 }) => {
-  const [promoInput, setPromoInput] = useState('');
-  const [promoFeedback, setPromoFeedback] = useState<{
-    ok: boolean;
-    message: string;
-  } | null>(null);
 
   if (!isOpen) return null;
-
-  const handlePromoSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!promoInput.trim()) return;
-    const res = onApplyPromoCode(promoInput.trim());
-    setPromoFeedback(res);
-    if (res.ok) setPromoInput('');
-  };
-
-  const handleQuickApply = (code: string) => {
-    const res = onApplyPromoCode(code);
-    setPromoFeedback(res);
-  };
 
   return (
     <div
@@ -232,66 +205,6 @@ export const BasketDrawer: React.FC<BasketDrawerProps> = ({
                 );
               })}
 
-              {/* Discount Code Section */}
-              <div className="pt-3 border-t border-[#E5E5E5]">
-                <form onSubmit={handlePromoSubmit} className="flex gap-2">
-                  <div className="relative flex-1">
-                    <Tag className="w-4 h-4 text-[#525252] absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="text"
-                      value={promoInput}
-                      onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
-                      placeholder="Discount code (e.g. SAVE15)"
-                      aria-label="Discount code"
-                      className="w-full pl-9 pr-3 py-2 text-xs font-mono-nums bg-[#F5F5F5] border border-[#E5E5E5] rounded-lg text-[#111111] placeholder:text-[#525252] focus:outline-none focus:bg-white focus:border-[#111111]"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    className="px-4 py-2 rounded-lg bg-[#111111] text-white text-xs font-bold hover:bg-[#262626] transition-colors shrink-0"
-                  >
-                    Apply
-                  </button>
-                </form>
-
-                <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px] text-[#525252]">
-                  <span>Available codes:</span>
-                  {PROMO_CODES.map((p) => (
-                    <button
-                      key={p.code}
-                      type="button"
-                      onClick={() => handleQuickApply(p.code)}
-                      className="font-mono-nums font-bold underline underline-offset-2 text-[#111111] hover:text-[#DA291C]"
-                    >
-                      {p.code}
-                    </button>
-                  ))}
-                </div>
-
-                {appliedPromoCode && (
-                  <div className="mt-2.5 flex items-center justify-between text-xs bg-[#FFC72C] text-[#111111] px-3 py-2 rounded-lg">
-                    <span className="font-bold">
-                      Code <span className="font-mono-nums">{appliedPromoCode}</span> applied
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onRemovePromoCode();
-                        setPromoFeedback(null);
-                      }}
-                      className="text-xs font-bold underline hover:text-[#DA291C]"
-                    >
-                      Remove
-                    </button>
-                  </div>
-                )}
-
-                {promoFeedback && !promoFeedback.ok && (
-                  <p className="mt-2 text-xs text-[#DA291C] font-semibold">
-                    {promoFeedback.message}
-                  </p>
-                )}
-              </div>
             </>
           )}
         </div>
@@ -304,12 +217,6 @@ export const BasketDrawer: React.FC<BasketDrawerProps> = ({
                 <span>Subtotal</span>
                 <span className="font-mono-nums">£{subtotal.toFixed(2)}</span>
               </div>
-              {discountAmount > 0 && (
-                <div className="flex justify-between text-[#DA291C] font-bold">
-                  <span>Discount ({appliedPromoCode})</span>
-                  <span className="font-mono-nums">-£{discountAmount.toFixed(2)}</span>
-                </div>
-              )}
               <div className="flex justify-between text-[#525252]">
                 <span>
                   {fulfilment === 'delivery' ? 'Delivery Fee' : 'Restaurant Collection'}

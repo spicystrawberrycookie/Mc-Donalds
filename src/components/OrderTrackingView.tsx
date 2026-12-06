@@ -238,12 +238,6 @@ export const OrderTrackingView: React.FC<OrderTrackingViewProps> = ({
                 <span>Subtotal</span>
                 <span className="font-mono-nums">£{order.subtotal.toFixed(2)}</span>
               </div>
-              {order.discountAmount > 0 && (
-                <div className="flex justify-between text-[#DA291C] font-bold">
-                  <span>Discount ({order.discountCode})</span>
-                  <span className="font-mono-nums">-£{order.discountAmount.toFixed(2)}</span>
-                </div>
-              )}
               <div className="flex justify-between">
                 <span>Delivery / Collection</span>
                 <span className="font-mono-nums">

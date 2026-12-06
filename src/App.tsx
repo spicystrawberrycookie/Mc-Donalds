@@ -16,7 +16,7 @@ import { MenuSection } from './components/MenuSection';
 import { Navbar } from './components/Navbar';
 import { OrderTrackingView } from './components/OrderTrackingView';
 import { AboutPage, ContactPage, DealsPage } from './components/SecondaryPages';
-import { MENU_ITEMS, PROMO_CODES } from './data/menuData';
+import { MENU_ITEMS } from './data/menuData';
 import {
   ActivePage,
   BasketCustomisation,
@@ -56,7 +56,6 @@ export default function App() {
   const [customisingItem, setCustomisingItem] = useState<MenuItem | null>(null);
 
   const [fulfilment, setFulfilment] = useState<FulfilmentMethod>('delivery');
-  const [appliedPromoCode, setAppliedPromoCode] = useState<string>('');
 
   const [account, setAccount] = useState<CustomerAccount | null>(() =>
     readStorage<CustomerAccount | null>(STORAGE_KEYS.ACCOUNT, null)
@@ -159,44 +158,11 @@ export default function App() {
     [basketItems]
   );
 
-  const baseDeliveryFee = fulfilment === 'delivery' && basketItems.length > 0 ? 1.99 : 0;
-
-  const { discountAmount, effectiveDeliveryFee } = useMemo(() => {
-    if (!appliedPromoCode || subtotal === 0) {
-      return { discountAmount: 0, effectiveDeliveryFee: baseDeliveryFee };
-    }
-    const promo = PROMO_CODES.find((p) => p.code === appliedPromoCode);
-    if (!promo || subtotal < promo.minSpend) {
-      return { discountAmount: 0, effectiveDeliveryFee: baseDeliveryFee };
-    }
-
-    if (promo.type === 'percent') {
-      return {
-        discountAmount: Number(((subtotal * promo.value) / 100).toFixed(2)),
-        effectiveDeliveryFee: baseDeliveryFee,
-      };
-    }
-    if (promo.type === 'fixed') {
-      return {
-        discountAmount: Math.min(subtotal, promo.value),
-        effectiveDeliveryFee: baseDeliveryFee,
-      };
-    }
-    if (promo.type === 'free_delivery') {
-      return {
-        discountAmount: 0,
-        effectiveDeliveryFee: 0,
-      };
-    }
-    return { discountAmount: 0, effectiveDeliveryFee: baseDeliveryFee };
-  }, [appliedPromoCode, subtotal, baseDeliveryFee]);
+  const deliveryFee = fulfilment === 'delivery' && basketItems.length > 0 ? 1.99 : 0;
 
   const total = useMemo(
-    () =>
-      Number(
-        Math.max(0, subtotal - discountAmount + effectiveDeliveryFee).toFixed(2)
-      ),
-    [subtotal, discountAmount, effectiveDeliveryFee]
+    () => Number((subtotal + deliveryFee).toFixed(2)),
+    [subtotal, deliveryFee]
   );
 
   const handleQuickAdd = (item: MenuItem) => {
@@ -279,25 +245,6 @@ export default function App() {
     );
   };
 
-  const handleApplyPromoCode = (rawCode: string): { ok: boolean; message: string } => {
-    const normalized = rawCode.trim().toUpperCase();
-    const promo = PROMO_CODES.find((p) => p.code === normalized);
-    if (!promo) {
-      return {
-        ok: false,
-        message: 'Promo code not recognised. Try SAVE15, FREEDEL, or WELCOME5.',
-      };
-    }
-    if (subtotal < promo.minSpend) {
-      return {
-        ok: false,
-        message: `${promo.code} requires a minimum spend of £${promo.minSpend.toFixed(2)}.`,
-      };
-    }
-    setAppliedPromoCode(promo.code);
-    return { ok: true, message: `${promo.code} applied!` };
-  };
-
   const handlePlaceOrder = (details: {
     fulfilment: FulfilmentMethod;
     customerName: string;
@@ -320,9 +267,7 @@ export default function App() {
       createdAt: new Date().toISOString(),
       items: [...basketItems],
       subtotal,
-      discountCode: appliedPromoCode || undefined,
-      discountAmount,
-      deliveryFee: effectiveDeliveryFee,
+      deliveryFee,
       total,
       fulfilment: details.fulfilment,
       customerName: details.customerName,
@@ -339,7 +284,6 @@ export default function App() {
     setOrders((prev) => [newOrder, ...prev]);
     setActiveTrackingNumber(orderNumber);
     setBasketItems([]);
-    setAppliedPromoCode('');
     setActivePage('tracking');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -443,7 +387,7 @@ export default function App() {
                       onClick={() => navigateTo('deals')}
                       className="inline-flex items-center gap-1.5 text-sm font-bold text-[#111111] hover:text-[#DA291C] transition-colors self-start sm:self-auto"
                     >
-                      <span>See all promo codes &amp; meal deals</span>
+                      <span>See all meal deals</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
@@ -546,11 +490,6 @@ export default function App() {
               transition={{ duration: 0.18 }}
             >
               <DealsPage
-                onApplyPromoAndOpenBasket={(code) => {
-                  const res = handleApplyPromoCode(code);
-                  setBasketOpen(true);
-                  if (!res.ok) showToast(res.message);
-                }}
                 onAddDealItem={handleQuickAdd}
                 onBrowseMenu={() => navigateTo('menu')}
               />
@@ -594,9 +533,7 @@ export default function App() {
                 fulfilment={fulfilment}
                 onChangeFulfilment={setFulfilment}
                 subtotal={subtotal}
-                discountCode={appliedPromoCode}
-                discountAmount={discountAmount}
-                deliveryFee={effectiveDeliveryFee}
+                deliveryFee={deliveryFee}
                 total={total}
                 account={account}
                 onBackToMenu={() => navigateTo('menu')}
@@ -691,7 +628,7 @@ export default function App() {
                 onClick={() => navigateTo('deals')}
                 className="block text-[#D4D4D4] hover:text-white transition-colors"
               >
-                Deals &amp; Promo Codes
+                Meal Deals
               </button>
               <button
                 type="button"
@@ -762,16 +699,11 @@ export default function App() {
         onRemoveItem={handleRemoveItem}
         onClearBasket={() => {
           setBasketItems([]);
-          setAppliedPromoCode('');
         }}
         fulfilment={fulfilment}
         onChangeFulfilment={setFulfilment}
-        appliedPromoCode={appliedPromoCode}
-        onApplyPromoCode={handleApplyPromoCode}
-        onRemovePromoCode={() => setAppliedPromoCode('')}
         subtotal={subtotal}
-        discountAmount={discountAmount}
-        deliveryFee={effectiveDeliveryFee}
+        deliveryFee={deliveryFee}
         total={total}
         onProceedToCheckout={() => {
           setBasketOpen(false);

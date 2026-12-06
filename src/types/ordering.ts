@@ -56,15 +56,6 @@ export interface BasketItem {
   unitPrice: number;
 }
 
-export interface PromoCode {
-  code: string;
-  title: string;
-  description: string;
-  type: 'percent' | 'fixed' | 'free_delivery';
-  value: number;
-  minSpend: number;
-}
-
 export type FulfilmentMethod = 'delivery' | 'collection';
 
 export type PaymentMethod = 'demo_card' | 'express_demo' | 'pay_on_arrival';
@@ -81,8 +72,6 @@ export interface OrderRecord {
   createdAt: string;
   items: BasketItem[];
   subtotal: number;
-  discountCode?: string;
-  discountAmount: number;
   deliveryFee: number;
   total: number;
   fulfilment: FulfilmentMethod;

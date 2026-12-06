@@ -1,4 +1,4 @@
-import { MenuCategory, MenuItem, PromoCode, SauceOption } from '../types/ordering';
+import { MenuCategory, MenuItem, SauceOption } from '../types/ordering';
 
 export const HERO_IMAGE_URL = '/src/assets/images/hero_real_meal_1796573574578.jpg';
 export const PHOTO_BURGER_URL = '/src/assets/images/burger_double_stack_1796409004314.jpg';
@@ -70,33 +70,6 @@ export const TIME_SLOTS = [
   '13:00 – 13:15',
   '18:00 – 18:15',
   '19:00 – 19:15',
-];
-
-export const PROMO_CODES: PromoCode[] = [
-  {
-    code: 'SAVE15',
-    title: '15% Off Orders Over £10',
-    description: 'Enjoy 15% off your entire basket when you spend £10 or more.',
-    type: 'percent',
-    value: 15,
-    minSpend: 10,
-  },
-  {
-    code: 'FREEDEL',
-    title: 'Free Delivery (£1.99 Saved)',
-    description: 'Waives the £1.99 delivery fee on any delivery order.',
-    type: 'free_delivery',
-    value: 1.99,
-    minSpend: 5,
-  },
-  {
-    code: 'WELCOME5',
-    title: '£5 Off Sharing Orders Over £20',
-    description: 'Take £5.00 off family feasts and group orders of £20 or more.',
-    type: 'fixed',
-    value: 5,
-    minSpend: 20,
-  },
 ];
 
 export const MENU_ITEMS: MenuItem[] = [
