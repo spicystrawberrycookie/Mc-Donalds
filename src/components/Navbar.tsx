@@ -44,16 +44,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DA291C] rounded-md"
         >
           <svg
-            viewBox="0 0 40 34"
+            viewBox="0 0 40 35"
             className="w-8 h-7 shrink-0"
             aria-hidden="true"
           >
             <path
-              d="M4 32 C4 10 13 3 17.5 3 C20 3 20 17 20 21 C20 17 20 3 22.5 3 C27 3 36 10 36 32"
-              fill="none"
-              stroke="#FFC72C"
-              strokeWidth="4.8"
-              strokeLinecap="round"
+              d="M 2 33 C 2 14, 5.8 2, 11.2 2 C 15.2 2, 18.2 7.5, 20 13.5 C 21.8 7.5, 24.8 2, 28.8 2 C 34.2 2, 38 14, 38 33 L 34.4 33 C 34.4 17, 31.8 6.2, 28.8 6.2 C 25.5 6.2, 22.6 14, 22.4 25 L 17.6 25 C 17.4 14, 14.5 6.2, 11.2 6.2 C 8.2 6.2, 5.6 17, 5.6 33 Z"
+              fill="#FFC72C"
             />
           </svg>
           <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-[#111111]">

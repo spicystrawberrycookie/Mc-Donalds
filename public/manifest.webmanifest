@@ -1,0 +1,15 @@
+{
+  "name": "Mc Donalds",
+  "short_name": "Mc Donalds",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#DA291C",
+  "icons": [
+    {
+      "src": "/assets/aistudio/image_ad7a8c5b.png",
+      "sizes": "70x67",
+      "type": "image/png"
+    }
+  ]
+}
