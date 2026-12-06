@@ -405,7 +405,6 @@ export default function App() {
                   <HeroSlideshow
                     onOrderNow={() => scrollToMenu('All')}
                     onViewDeals={() => navigateTo('deals')}
-                    onCustomiseItem={(item) => setCustomisingItem(item)}
                   />
 
                   {/* 4-Column Highlights Strip */}
