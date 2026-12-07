@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Clock, Mail, MapPin, Phone, Plus, Send, ShieldAlert } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone, Plus, Send, ShieldCheck, Tag } from 'lucide-react';
 import { DEMO_STORES, MENU_ITEMS } from '../data/menuData';
 import { MenuItem } from '../types/ordering';
 import { FoodVisual } from './FoodVisual';
@@ -83,53 +83,96 @@ export const DealsPage: React.FC<DealsPageProps> = ({
 };
 
 export const AboutPage: React.FC<{ onOrderNow: () => void }> = ({ onOrderNow }) => {
+  const highlights = [
+    {
+      title: '01. Made-to-Order Customisation',
+      body: 'Every burger, chicken sandwich, wrap, and breakfast item can be customised.',
+      icon: (
+        <svg
+          viewBox="0 0 24 24"
+          className="w-5 h-5 text-[#111111]"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 10a8 8 0 0 1 16 0H4Z" />
+          <path d="M3.5 13.5h17" />
+          <path d="M4.5 16.5h15a1.5 1.5 0 0 1-1.5 2H6a1.5 1.5 0 0 1-1.5-2Z" />
+        </svg>
+      ),
+    },
+    {
+      title: '02. Transparent GBP Pricing',
+      body: 'All item prices, meal upgrades, premium dips, and delivery fees calculate automatically in Pounds.',
+      icon: <Tag className="w-5 h-5 text-[#111111]" strokeWidth={1.9} />,
+    },
+    {
+      title: '03. Privacy-First Demo Checkout',
+      body: 'Checkout supports delivery and restaurant collection options.',
+      icon: <ShieldCheck className="w-5 h-5 text-[#111111]" strokeWidth={1.9} />,
+    },
+  ];
+
   return (
     <section className="py-12 sm:py-16 bg-white">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#111111]">
           About Us
         </h1>
 
-        <div className="p-6 rounded-xl bg-[#FFC72C]/25 border border-[#FFC72C] flex items-start gap-4">
-          <ShieldAlert className="w-6 h-6 text-[#111111] shrink-0 mt-0.5" />
+        <div className="p-6 sm:p-7 rounded-2xl bg-[#F5F5F5] border border-[#E5E5E5] flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
+          <div className="w-12 h-12 rounded-full bg-[#E5E5E5] flex items-center justify-center shrink-0">
+            <svg
+              viewBox="0 0 24 24"
+              className="w-5 h-5 text-[#111111]"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 21s-7-3.5-7-9.5V5.5l7-2.5 7 2.5v6C19 17.5 12 21 12 21Z" />
+              <path d="M12 11.5v4" />
+              <path d="M12 8.2h.01" />
+            </svg>
+          </div>
+
+          <div className="hidden sm:block w-px self-stretch bg-[#D4D4D4]" aria-hidden="true" />
+
           <div>
-            <h2 className="font-display text-base font-extrabold text-[#111111] mb-1">
+            <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#111111] mb-1.5">
               Independent Demonstration Notice
             </h2>
-            <p className="text-sm text-[#111111] leading-relaxed">
-              This website is an independent UI and software demonstration and is <strong>not</strong> an official McDonald&apos;s website, nor is it affiliated with, endorsed by, or connected to McDonald&apos;s Corporation. All menu items, prices, restaurant locations, and order confirmations are sample data for demonstration purposes only.
+            <p className="text-sm text-[#525252] leading-relaxed">
+              This website is an independent UI and software demonstration and is <strong className="font-semibold text-[#111111]">not</strong> an official McDonald&apos;s website, nor is it affiliated with, endorsed by, or connected to McDonald&apos;s Corporation. All menu items, prices, restaurant locations, and order confirmations are sample data for demonstration purposes only.
             </p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            {
-              title: '01. Made-to-Order Customisation',
-              body: 'Every burger, chicken sandwich, wrap, and breakfast muffin can be customised with ingredient removals, sauce choices, and meal upgrades.',
-            },
-            {
-              title: '02. Transparent GBP Pricing',
-              body: 'All item prices, meal upgrades, premium dips, and delivery fees calculate automatically in Pounds Sterling (£).',
-            },
-            {
-              title: '03. Privacy-First Demo Checkout',
-              body: 'Checkout supports delivery and restaurant collection scheduling without collecting or storing sensitive real payment card numbers.',
-            },
-          ].map((item) => (
+          {highlights.map((item) => (
             <div
               key={item.title}
-              className="p-6 rounded-xl bg-[#F5F5F5] border border-[#E5E5E5]"
+              className="p-6 rounded-2xl bg-white border border-[#E5E5E5] shadow-[0_4px_16px_-8px_rgba(17,17,17,0.08)] flex items-start gap-4"
             >
-              <h3 className="font-display text-base font-extrabold text-[#111111] mb-2">
-                {item.title}
-              </h3>
-              <p className="text-sm text-[#525252] leading-relaxed">{item.body}</p>
+              <div className="w-11 h-11 rounded-full bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-center shrink-0">
+                {item.icon}
+              </div>
+              <div className="min-w-0">
+                <h3 className="font-display text-base font-extrabold text-[#111111] leading-snug mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-[#525252] leading-relaxed">{item.body}</p>
+              </div>
             </div>
           ))}
         </div>
 
-        <div className="pt-4">
+        <div className="pt-2">
           <button
             type="button"
             onClick={onOrderNow}
