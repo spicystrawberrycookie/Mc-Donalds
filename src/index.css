@@ -16,6 +16,7 @@
   html {
     font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     scroll-behavior: smooth;
+    color-scheme: light;
     color: var(--ink-primary);
     background-color: var(--surface-canvas);
   }

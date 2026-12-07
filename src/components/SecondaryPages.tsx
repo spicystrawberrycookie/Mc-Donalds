@@ -123,8 +123,8 @@ export const AboutPage: React.FC<{ onOrderNow: () => void }> = ({ onOrderNow }) 
           About Us
         </h1>
 
-        <div className="p-6 sm:p-7 rounded-2xl bg-[#F5F5F5] border border-[#E5E5E5] flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
-          <div className="w-12 h-12 rounded-full bg-[#E5E5E5] flex items-center justify-center shrink-0">
+        <div className="p-6 sm:p-7 rounded-2xl bg-white border border-[#E5E5E5] shadow-[0_4px_16px_-8px_rgba(17,17,17,0.08)] flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
+          <div className="w-12 h-12 rounded-full bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-center shrink-0">
             <svg
               viewBox="0 0 24 24"
               className="w-5 h-5 text-[#111111]"
